@@ -54,16 +54,15 @@ def delete_note(note_id):
         conn.execute("DELETE FROM notes WHERE id = ?", (note_id,))
     return jsonify({"deleted": note_id})
 
-
 @app.route("/search")
 def search_notes():
     q = request.args.get("q", "")
     with get_db() as conn:
         rows = conn.execute(
-            "SELECT id, title, content FROM notes WHERE title LIKE '%" + q + "%'"
+            "SELECT id, title, content FROM notes WHERE title LIKE ?",
+            ("%" + q + "%",),
         ).fetchall()
     return jsonify([dict(r) for r in rows])
-
 
 if __name__ == "__main__":
     init_db()
