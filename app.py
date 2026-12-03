@@ -1,3 +1,4 @@
+import os
 import sqlite3
 from flask import Flask, request, jsonify
 
@@ -56,4 +57,4 @@ def delete_note(note_id):
 
 if __name__ == "__main__":
     init_db()
-    app.run(host="0.0.0.0", port=5000)
+    app.run(host=os.environ.get("HOST", "127.0.0.1"), port=5000)
